@@ -1,0 +1,3 @@
+registry/sources/**/*.yaml text eol=lf
+registry/sources/**/*.json text eol=lf
+registry/index.json text eol=lf

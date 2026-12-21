@@ -1,0 +1,23 @@
+server: cn_official
+backend_port: 17409
+registry_url: https://raw.githubusercontent.com/HBmoxiu/mihoyo-daily-runner/registry/index.json
+disclaimer_accepted: false
+
+general:
+  target_width: 2560
+  target_height: 1440
+  dry_run: true
+  post_run_action: none # none | lock | sleep | shutdown
+  click_hold_ms: 45
+  step_delay_ms: 350
+
+vision:
+  ocr_min_score: 0.55
+  template_threshold: 0.80
+
+diagnostics:
+  enabled: true
+  save_screenshot: true
+  max_reports: 20
+
+games: {}

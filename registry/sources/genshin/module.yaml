@@ -1,0 +1,28 @@
+id: genshin
+name: 原神 (官服)
+display_name: 原神
+version: "1.0.0"
+author: MihoyoDailyRunner
+server: 官服 (CN Official)
+description: 覆盖启动进入大世界、空月祝福、F1 冒险之证长效历练点领每日委托、F4 纪行一键领取及自动关闭。
+tags:
+  - 2K
+  - 官服
+  - OCR+模板
+process_name: YuanShen.exe
+title_keywords:
+  - 原神
+discovery_subdirs:
+  - "Genshin Impact\\Genshin Impact Game\\YuanShen.exe"
+  - "原神\\Genshin Impact Game\\YuanShen.exe"
+  - "miHoYo Launcher\\games\\Genshin Impact Game\\YuanShen.exe"
+  - "Program Files\\miHoYo Launcher\\games\\Genshin Impact Game\\YuanShen.exe"
+  - "Program Files\\Genshin Impact\\Genshin Impact Game\\YuanShen.exe"
+registry_dir_hints:
+  - "Genshin Impact Game"
+workflow_file: workflow.yaml
+recommended_templates:
+  - relative_path: genshin/claim_encounter.png
+    display_name: 冒险之证 · 历练点领取按钮
+    description: F1 冒险之证 -> 委托页右下角长效历练点领取奖励图标
+    default_roi: [0.62, 0.58, 0.98, 0.98]

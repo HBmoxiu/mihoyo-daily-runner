@@ -1,0 +1,24 @@
+# Rust backend build artifacts
+backend/target/
+backend/Cargo.lock
+
+# WinUI 3 / .NET build artifacts
+frontend/**/bin/
+frontend/**/obj/
+frontend/**/.vs/
+
+# User runtime configuration, history, installed modules, and personal captured templates
+config/user_config.yaml
+config/history.json
+modules/*
+!modules/.gitkeep
+templates/*/*.png
+templates/*/*.json
+!templates/*/.gitkeep
+
+# Logs & temp
+*.log
+diagnostics/
+
+# Installer staging and release artifacts
+dist/

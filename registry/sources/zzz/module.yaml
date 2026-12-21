@@ -1,0 +1,29 @@
+id: zzz
+name: 绝区零 (官服)
+display_name: 绝区零
+version: "1.0.0"
+author: MihoyoDailyRunner
+server: 官服 (CN Official)
+description: 覆盖启动进入新艾利都、绳网会员、F2 快捷手册日常（吼吼饼铺/喝咖啡）、活跃度一键领取、F3 丽都城募及自动关闭。
+tags:
+  - 2K
+  - 官服
+  - OCR+模板
+process_name: ZenlessZoneZero.exe
+title_keywords:
+  - 绝区零
+  - ZenlessZoneZero
+discovery_subdirs:
+  - "ZenlessZoneZero Game\\ZenlessZoneZero.exe"
+  - "绝区零\\ZenlessZoneZero Game\\ZenlessZoneZero.exe"
+  - "miHoYo Launcher\\games\\ZenlessZoneZero Game\\ZenlessZoneZero.exe"
+  - "Program Files\\miHoYo Launcher\\games\\ZenlessZoneZero Game\\ZenlessZoneZero.exe"
+  - "Program Files\\ZenlessZoneZero Game\\ZenlessZoneZero.exe"
+registry_dir_hints:
+  - "ZenlessZoneZero Game"
+workflow_file: workflow.yaml
+recommended_templates:
+  - relative_path: zzz/cookie_box.png
+    display_name: 吼吼饼铺 · 零食盲盒
+    description: F2 快捷手册传送至吼吼饼铺按 F 后，6选1 货架中的单个零食盲盒图标
+    default_roi: [0.50, 0.30, 0.94, 0.80]

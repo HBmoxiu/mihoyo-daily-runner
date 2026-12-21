@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "registry_name": "官方预设游戏日常组件源",
+  "updated_at": "2026-12-21",
+  "modules": [
+    {
+      "id": "genshin",
+      "name": "原神 (官服)",
+      "display_name": "原神",
+      "version": "1.0.0",
+      "author": "MihoyoDailyRunner",
+      "server": "官服 (CN Official)",
+      "process_name": "YuanShen.exe",
+      "description": "覆盖启动进入大世界、空月祝福、F1 冒险之证长效历练点领每日委托、F4 纪行一键领取及自动关闭。",
+      "tags": ["2K", "官服", "OCR+模板"],
+      "tasks_preview": [
+        "启动游戏与进入大世界（含空月祝福）",
+        "冒险之证 · 长效历练点领每日委托",
+        "纪行 · 一键领取周期任务经验",
+        "关闭原神客户端"
+      ],
+      "download_url": "packages/genshin.zip"
+    },
+    {
+      "id": "starrail",
+      "name": "崩坏：星穹铁道 (官服)",
+      "display_name": "崩坏：星穹铁道",
+      "version": "1.0.0",
+      "author": "MihoyoDailyRunner",
+      "server": "官服 (CN Official)",
+      "process_name": "StarRail.exe",
+      "description": "覆盖启动进入列车、补给凭证、Esc 委托领取与再派遣、F4 生存索引自动清体力（可选）、每日实训及 F2 无名勋礼。",
+      "tags": ["2K", "官服", "OCR+模板"],
+      "tasks_preview": [
+        "启动游戏与进入列车（含补给凭证）",
+        "委托 · 一键领取并再次派遣",
+        "生存索引 · 拟造花萼自动战斗清体力",
+        "每日实训 · 领取活跃度奖励",
+        "无名勋礼 · 领取经验与奖励",
+        "关闭星铁客户端"
+      ],
+      "download_url": "packages/starrail.zip"
+    },
+    {
+      "id": "zzz",
+      "name": "绝区零 (官服)",
+      "display_name": "绝区零",
+      "version": "1.0.0",
+      "author": "MihoyoDailyRunner",
+      "server": "官服 (CN Official)",
+      "process_name": "ZenlessZoneZero.exe",
+      "description": "覆盖启动进入新艾利都、绳网会员、F2 快捷手册日常（吼吼饼铺/喝咖啡）、活跃度一键领取、F3 丽都城募及自动关闭。",
+      "tags": ["2K", "官服", "OCR+模板"],
+      "tasks_preview": [
+        "启动游戏与进入新艾利都（含绳网会员）",
+        "快捷手册 · 吼吼饼铺 / 喝咖啡 / 开录像店",
+        "快捷手册 · 领取日常活跃度奖励",
+        "丽都城募 · 领取周期经验",
+        "关闭绝区零客户端"
+      ],
+      "download_url": "packages/zzz.zip"
+    }
+  ]
+}

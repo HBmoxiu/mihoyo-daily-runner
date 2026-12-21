@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="MihoyoDailyRunner.UI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="日常一条龙 · 模块化 2K 视觉引擎">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶部融合标题栏与环境状态条 -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Height="48">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftPaddingColumn" Width="0" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="RightPaddingColumn" Width="140" />
+            </Grid.ColumnDefinitions>
+
+            <Grid
+                x:Name="TitleBarDragArea"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                Background="Transparent" />
+
+            <TextBlock
+                x:Name="AppTitleText"
+                Grid.Column="1"
+                Text="日常一条龙 · 模块化视觉引擎"
+                Margin="16,0,12,0"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                FontSize="13"
+                IsHitTestVisible="False" />
+
+            <StackPanel
+                Grid.Column="3"
+                Orientation="Horizontal"
+                Spacing="8"
+                Margin="0,0,8,0"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False">
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock x:Name="DpiBadgeText" Text="DPI 检测中..." FontSize="12" />
+                </Border>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock Text="全局紧急停止: F12" FontSize="12" />
+                </Border>
+                <Border x:Name="AdminBadge" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock x:Name="AdminBadgeText" Text="权限检测中..." FontSize="12" />
+                </Border>
+            </StackPanel>
+
+            <Button
+                x:Name="ElevateButton"
+                Grid.Column="4"
+                Content="以管理员身份重启"
+                Margin="0,0,8,0"
+                VerticalAlignment="Center"
+                Click="ElevateButton_Click"
+                Visibility="Collapsed" />
+        </Grid>
+
+        <!-- 非阻塞应用更新提示条 -->
+        <InfoBar
+            x:Name="UpdateBanner"
+            Grid.Row="1"
+            IsOpen="False"
+            IsClosable="True"
+            Severity="Informational"
+            Margin="16,4,16,4">
+            <InfoBar.ActionButton>
+                <Button Content="查看并更新" Click="UpdateBannerAction_Click" Style="{StaticResource AccentButtonStyle}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <!-- 主导航栏 -->
+        <NavigationView
+            x:Name="NavView"
+            Grid.Row="2"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            SelectionChanged="NavView_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="一条龙控制台" Tag="dashboard" Icon="Play" />
+                <NavigationViewItem Content="组件商店" Tag="modules" Icon="Download" />
+                <NavigationViewItem Content="模板采集工坊" Tag="studio" Icon="Crop" />
+                <NavigationViewItem Content="路径与流程配置" Tag="workflows" Icon="Folder" />
+                <NavigationViewItem Content="设置与运行记录" Tag="settings" Icon="Setting" />
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" />
+        </NavigationView>
+    </Grid>
+</Window>

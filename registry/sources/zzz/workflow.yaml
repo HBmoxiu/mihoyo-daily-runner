@@ -1,0 +1,250 @@
+game_id: zzz
+display_name: 绝区零
+server: 官服 (CN Official)
+process_name: ZenlessZoneZero.exe
+title_keywords:
+  - 绝区零
+  - ZenlessZoneZero
+reference_resolution:
+  width: 2560
+  height: 1440
+
+tasks:
+  - id: launch_and_login
+    name: 启动游戏与进入新艾利都（含绳网会员）
+    description: 启动绝区零官服，进入游戏并尝试领取绳网会员每日菲林
+    default_enabled: true
+    steps:
+      - action: ensure_game_running
+        timeout: 90
+      - action: wait
+        seconds: 4
+      - action: if_text_present
+        texts:
+          - 点击进入
+          - 进入游戏
+        roi: [0.30, 0.62, 0.70, 0.99]
+        timeout: 35
+        then:
+          - action: click_text
+            texts:
+              - 点击进入
+              - 进入游戏
+            roi: [0.30, 0.62, 0.70, 0.99]
+            timeout: 10
+          - action: wait
+            seconds: 10
+      - action: if_text_present
+        texts:
+          - 绳网会员
+          - 点击空白处关闭
+        timeout: 8
+        optional: true
+        then:
+          - action: click_pos
+            pos: [0.50, 0.50]
+          - action: wait
+            seconds: 1.5
+          - action: if_text_present
+            texts:
+              - 点击空白处关闭
+            roi: [0.25, 0.70, 0.75, 0.99]
+            timeout: 3
+            optional: true
+            then:
+              - action: click_text
+                texts:
+                  - 点击空白处关闭
+                roi: [0.25, 0.70, 0.75, 0.99]
+                timeout: 3
+                optional: true
+            else:
+              - action: click_pos
+                pos: [0.50, 0.85]
+          - action: wait
+            seconds: 1.5
+
+  - id: quick_manual_daily
+    name: 快捷手册 · 吼吼饼铺 / 喝咖啡 / 开录像店
+    description: 按 F2 打开快捷手册「日常」页，通过传送前往吼吼饼铺（6选1 零食盲盒）及咖啡店完成固定日常
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f2
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 日常
+        roi: [0.08, 0.00, 0.88, 0.32]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: if_text_present
+        texts:
+          - 抽取饼铺盲盒
+          - 饼铺盲盒
+          - 吼吼饼铺
+          - 刮刮乐
+        roi: [0.56, 0.34, 0.78, 0.88]
+        timeout: 4
+        optional: true
+        then:
+          - action: click_text
+            texts:
+              - 前往
+            roi: [0.56, 0.60, 0.78, 0.92]
+            timeout: 4
+            optional: true
+          - action: wait
+            seconds: 1.0
+          - action: click_text
+            texts:
+              - 确认
+            roi: [0.45, 0.45, 0.85, 0.90]
+            timeout: 2
+            optional: true
+          - action: wait
+            seconds: 3.5
+          - action: key_press
+            key: f
+          - action: wait
+            seconds: 2.0
+          - action: click_template
+            template: zzz/cookie_box.png
+            roi: [0.50, 0.30, 0.94, 0.80]
+            timeout: 5
+            optional: true
+            fallback_pos: [0.61, 0.46]
+          - action: wait
+            seconds: 1.0
+          - action: click_pos
+            pos: [0.50, 0.50]
+          - action: wait
+            seconds: 1.0
+          - action: click_pos
+            pos: [0.50, 0.50]
+          - action: wait
+            seconds: 1.5
+          - action: if_text_present
+            texts:
+              - 点击空白处关闭
+              - 确认
+            roi: [0.20, 0.55, 0.80, 0.98]
+            timeout: 3
+            optional: true
+            then:
+              - action: click_pos
+                pos: [0.50, 0.88]
+              - action: wait
+                seconds: 1.0
+          - action: key_press
+            key: esc
+          - action: wait
+            seconds: 1.0
+      - action: key_press
+        key: f2
+      - action: wait
+        seconds: 1.2
+      - action: if_text_present
+        texts:
+          - 品尝1次咖啡
+          - 喝咖啡
+          - 咖啡店
+        roi: [0.40, 0.34, 0.60, 0.88]
+        timeout: 4
+        optional: true
+        then:
+          - action: click_text
+            texts:
+              - 前往
+            roi: [0.40, 0.60, 0.60, 0.92]
+            timeout: 4
+            optional: true
+          - action: wait
+            seconds: 3.0
+          - action: click_text
+            texts:
+              - 点单
+              - 确认
+            roi: [0.52, 0.58, 0.96, 0.99]
+            timeout: 6
+            optional: true
+          - action: wait
+            seconds: 2.0
+          - action: key_press
+            key: esc
+          - action: wait
+            seconds: 1.0
+
+  - id: claim_errands
+    name: 快捷手册 · 领取日常活跃度奖励
+    description: 打开快捷手册领取活跃度点数与菲林奖励
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f2
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 日常
+        roi: [0.08, 0.00, 0.88, 0.32]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: click_text
+        texts:
+          - 一键领取
+          - 领取
+        roi: [0.56, 0.64, 0.99, 0.99]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: city_fund
+    name: 丽都城募 · 领取周期经验
+    description: 按 F3 打开丽都城募，领取可领经验与奖励
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f3
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 成长
+          - 任务
+        roi: [0.12, 0.00, 0.88, 0.30]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 0.8
+      - action: click_text
+        texts:
+          - 一键领取
+        roi: [0.64, 0.68, 0.99, 0.99]
+        timeout: 5
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: close_game
+    name: 关闭绝区零客户端
+    description: 退出绝区零进程，完成全部一条龙流程
+    default_enabled: true
+    steps:
+      - action: close_game
+        timeout: 15
+        force: true

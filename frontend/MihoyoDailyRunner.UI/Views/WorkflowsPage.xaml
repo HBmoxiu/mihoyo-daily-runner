@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="MihoyoDailyRunner.UI.Views.WorkflowsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24,16,24,24">
+        <StackPanel Spacing="16">
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <TextBlock Text="已安装游戏客户端路径配置" FontWeight="SemiBold" FontSize="16" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                            <Button x:Name="DiscoverButton" Content="自动扫描本机路径" Click="DiscoverButton_Click" Style="{StaticResource AccentButtonStyle}" />
+                            <Button x:Name="SavePathsButton" Content="保存路径设置" Click="SavePathsButton_Click" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 空态提示 -->
+                    <StackPanel x:Name="EmptyPathsHint" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+                        <TextBlock Text="尚未安装任何游戏组件，请先到「组件商店」下载添加游戏组件。" VerticalAlignment="Center" Opacity="0.75" />
+                        <Button Content="前往组件商店" Click="GoToModulesButton_Click" />
+                    </StackPanel>
+
+                    <!-- 动态游戏路径行容器 -->
+                    <StackPanel x:Name="GamePathsPanel" Spacing="10" />
+
+                    <InfoBar x:Name="PathsInfoBar" IsOpen="False" IsClosable="True" />
+                </StackPanel>
+            </Border>
+
+            <!-- 模板就绪度 -->
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="2K 视觉模板就绪度总览" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="未采集模板时会优先回退到 Windows 原生简体中文 OCR 或默认 2K 坐标；在「模板采集工坊」采集后可获得更高稳定性。" Opacity="0.75" FontSize="12" TextWrapping="Wrap" />
+                    <ListView x:Name="TemplatesListView" SelectionMode="None" MaxHeight="220" />
+                </StackPanel>
+            </Border>
+
+            <!-- 工作流预览 -->
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="已安装组件 YAML 流程步骤预览" FontWeight="SemiBold" FontSize="16" />
+                    <ListView x:Name="WorkflowListView" SelectionMode="None" MaxHeight="280" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

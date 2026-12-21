@@ -1,0 +1,252 @@
+game_id: starrail
+display_name: 崩坏：星穹铁道
+server: 官服 (CN Official)
+process_name: StarRail.exe
+title_keywords:
+  - 崩坏：星穹铁道
+  - 星穹铁道
+reference_resolution:
+  width: 2560
+  height: 1440
+
+tasks:
+  - id: launch_and_login
+    name: 启动游戏与进入列车（含补给凭证）
+    description: 启动星铁官服，进入主界面并领取列车补给凭证（月卡）
+    default_enabled: true
+    steps:
+      - action: ensure_game_running
+        timeout: 90
+      - action: wait
+        seconds: 4
+      - action: if_text_present
+        texts:
+          - 点击进入
+          - 开始游戏
+        roi: [0.30, 0.62, 0.70, 0.99]
+        timeout: 35
+        then:
+          - action: click_text
+            texts:
+              - 点击进入
+              - 开始游戏
+            roi: [0.30, 0.62, 0.70, 0.99]
+            timeout: 10
+          - action: wait
+            seconds: 10
+      - action: if_text_present
+        texts:
+          - 列车补给凭证
+          - 点击空白处关闭
+        timeout: 8
+        optional: true
+        then:
+          - action: click_pos
+            pos: [0.50, 0.50]
+          - action: wait
+            seconds: 1.5
+          - action: if_text_present
+            texts:
+              - 点击空白处关闭
+            roi: [0.25, 0.70, 0.75, 0.99]
+            timeout: 3
+            optional: true
+            then:
+              - action: click_text
+                texts:
+                  - 点击空白处关闭
+                roi: [0.25, 0.70, 0.75, 0.99]
+                timeout: 3
+                optional: true
+            else:
+              - action: click_pos
+                pos: [0.50, 0.85]
+          - action: wait
+            seconds: 1.5
+
+  - id: assignments
+    name: 委托 · 一键领取并再次派遣
+    description: 打开手机菜单进入「委托」，领取到期委托并一键再次派遣
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.2
+      - action: click_text
+        texts:
+          - 委托
+        roi: [0.65, 0.08, 0.99, 0.92]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 1.2
+      - action: click_text
+        texts:
+          - 一键领取
+          - 全部领取
+        roi: [0.55, 0.68, 0.99, 0.99]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: click_text
+        texts:
+          - 再次派遣
+        roi: [0.25, 0.58, 0.80, 0.98]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 0.8
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: calyx_auto_battle
+    name: 生存索引 · 拟造花萼自动战斗清体力
+    description: 按 F4 打开星际和平指南，进入「生存索引」并挑战预设副本，开启自动战斗直至退出
+    default_enabled: false
+    steps:
+      - action: key_press
+        key: f4
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 生存索引
+        roi: [0.10, 0.00, 0.90, 0.32]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: click_text
+        texts:
+          - 传送
+          - 进入
+        roi: [0.62, 0.22, 0.99, 0.98]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 3.0
+      - action: click_text
+        texts:
+          - 挑战
+          - 开始挑战
+        roi: [0.62, 0.66, 0.99, 0.99]
+        timeout: 12
+        optional: true
+      - action: wait
+        seconds: 2.0
+      - action: click_text
+        texts:
+          - 开始战斗
+        roi: [0.62, 0.66, 0.99, 0.99]
+        timeout: 8
+        optional: true
+      - action: loop_until_text
+        max_iterations: 24
+        stop_texts:
+          - 退出关卡
+          - 挑战成功
+          - 再来一次
+        steps:
+          - action: wait
+            seconds: 5
+      - action: click_text
+        texts:
+          - 退出关卡
+        roi: [0.22, 0.66, 0.78, 0.99]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 2.0
+
+  - id: daily_training
+    name: 每日实训 · 领取活跃度奖励
+    description: 按 F4 打开星际和平指南，切到「每日实训」并领取活跃度点数与星琼奖励
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f4
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 每日实训
+        roi: [0.10, 0.00, 0.90, 0.32]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: loop_until_text
+        max_iterations: 4
+        stop_texts:
+          - 已全部领取
+          - 今日活跃度已满
+          - 本日活跃度已满
+        steps:
+          - action: click_text
+            texts:
+              - 领取
+            roi: [0.08, 0.26, 0.95, 0.95]
+            timeout: 3
+            optional: true
+          - action: wait
+            seconds: 0.8
+      - action: click_template
+        template: starrail/daily_reward_chest.png
+        roi: [0.12, 0.12, 0.95, 0.50]
+        timeout: 4
+        optional: true
+        fallback_pos: [0.85, 0.28]
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: nameless_honor
+    name: 无名勋礼 · 领取经验与奖励
+    description: 按 F2 打开无名勋礼，切到任务标签一键领取经验
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f2
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 任务
+          - 本周任务
+        roi: [0.18, 0.00, 0.82, 0.28]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 0.8
+      - action: click_text
+        texts:
+          - 一键领取
+        roi: [0.65, 0.68, 0.99, 0.99]
+        timeout: 5
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: close_game
+    name: 关闭星铁客户端
+    description: 退出崩坏：星穹铁道进程
+    default_enabled: true
+    steps:
+      - action: close_game
+        timeout: 15
+        force: true

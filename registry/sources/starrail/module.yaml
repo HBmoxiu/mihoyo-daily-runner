@@ -1,0 +1,30 @@
+id: starrail
+name: 崩坏：星穹铁道 (官服)
+display_name: 崩坏：星穹铁道
+version: "1.0.0"
+author: MihoyoDailyRunner
+server: 官服 (CN Official)
+description: 覆盖启动进入列车、补给凭证、Esc 委托领取与再派遣、F4 生存索引自动清体力（可选）、每日实训及 F2 无名勋礼。
+tags:
+  - 2K
+  - 官服
+  - OCR+模板
+process_name: StarRail.exe
+title_keywords:
+  - 崩坏：星穹铁道
+  - 星穹铁道
+discovery_subdirs:
+  - "Star Rail\\Game\\StarRail.exe"
+  - "崩坏：星穹铁道\\Game\\StarRail.exe"
+  - "miHoYo Launcher\\games\\Star Rail Game\\StarRail.exe"
+  - "Program Files\\miHoYo Launcher\\games\\Star Rail Game\\StarRail.exe"
+  - "Program Files\\Star Rail\\Game\\StarRail.exe"
+registry_dir_hints:
+  - "Game"
+  - "Star Rail Game"
+workflow_file: workflow.yaml
+recommended_templates:
+  - relative_path: starrail/daily_reward_chest.png
+    display_name: 每日实训 · 活跃度宝箱
+    description: F4 每日实训上方 500 活跃度奖励图标
+    default_roi: [0.12, 0.12, 0.95, 0.50]

@@ -1,0 +1,172 @@
+name: Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_override:
+        description: 'Optional SemVer override without v prefix (defaults to backend/Cargo.toml version)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Windows Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve and validate release version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cargoVersion = ''
+          $inPackage = $false
+          foreach ($line in Get-Content -LiteralPath 'backend/Cargo.toml' -Encoding UTF8) {
+            $trimmed = $line.Trim()
+            if ($trimmed -match '^\[(.+)\]$') {
+              $inPackage = ($Matches[1] -eq 'package')
+              continue
+            }
+            if ($inPackage -and $trimmed -match '^version\s*=\s*"([^"]+)"') {
+              $cargoVersion = $Matches[1]
+              break
+            }
+          }
+          if (-not $cargoVersion) {
+            throw 'Failed to read [package].version from backend/Cargo.toml'
+          }
+
+          $refName = '${{ github.ref_name }}'
+          $ref = '${{ github.ref }}'
+          $override = '${{ github.event.inputs.version_override }}'
+          if ($ref.StartsWith('refs/tags/v')) {
+            $tagVersion = $refName.TrimStart('v', 'V')
+            if ($tagVersion -ne $cargoVersion) {
+              throw "Tag version ($tagVersion) does not match backend/Cargo.toml version ($cargoVersion). Please bump backend/Cargo.toml before tagging."
+            }
+            $releaseVersion = $tagVersion
+          } elseif ($override) {
+            $releaseVersion = $override.Trim().TrimStart('v', 'V')
+          } else {
+            $releaseVersion = $cargoVersion
+          }
+
+          $isPrerelease = ($releaseVersion -match '-').ToString().ToLowerInvariant()
+          "RELEASE_VERSION=$releaseVersion" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "IS_PRERELEASE=$isPrerelease" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "Resolved release version: $releaseVersion (prerelease=$isPrerelease)"
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: 'backend -> target'
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidates = @(
+            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+            'C:\Program Files\Inno Setup 6\ISCC.exe',
+            (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+          )
+          $found = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+          if (-not $found) {
+            Write-Host 'ISCC.exe not found on runner; installing Inno Setup via Chocolatey...'
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) {
+              throw "choco install innosetup failed with exit code $LASTEXITCODE"
+            }
+            $found = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+          }
+          if (-not $found) {
+            throw 'ISCC.exe still not found after installation.'
+          }
+          Write-Host "Using Inno Setup compiler: $found"
+          "ISCC_PATH=$found" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Run tests, build Release binaries, and package installer
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1 `
+            -Version "$env:RELEASE_VERSION" `
+            -IsccPath "$env:ISCC_PATH"
+
+      - name: Verify installer SHA256, install layout, upgrade, and uninstall
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-installer.ps1 `
+            -InstallerPath "dist/MihoyoDailyRunner-Setup-v$env:RELEASE_VERSION.exe"
+
+      - name: Upload installer and SHA256 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MihoyoDailyRunner-Setup-v${{ env.RELEASE_VERSION }}
+          path: |
+            dist/MihoyoDailyRunner-Setup-v*.exe
+            dist/MihoyoDailyRunner-Setup-v*.exe.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ github.ref_name }}'
+          $version = $env:RELEASE_VERSION
+          $installer = "dist/MihoyoDailyRunner-Setup-v$version.exe"
+          $shaFile = "$installer.sha256"
+          $shaLine = (Get-Content -LiteralPath $shaFile -Raw -Encoding UTF8).Trim()
+          $shaHash = ($shaLine -split '\s+')[0]
+
+          $notesPath = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          $notesLines = @(
+            "## 米哈游日常助手 v$version",
+            '',
+            "- **单文件原生安装包**：``MihoyoDailyRunner-Setup-v$version.exe``（内置自包含 WinUI 3 桌面端与 Rust 后端引擎，无需预装运行环境）",
+            "- **SHA256 校验值**：``$shaHash``",
+            '',
+            '### 下载校验与首次运行指引',
+            '',
+            '1. **核对 SHA256 完整性**（PowerShell）：',
+            '   ```powershell',
+            "   Get-FileHash .\MihoyoDailyRunner-Setup-v$version.exe -Algorithm SHA256",
+            '   ```',
+            "   将输出结果与上方或 ``MihoyoDailyRunner-Setup-v$version.exe.sha256`` 核对一致后再运行。",
+            '2. **Windows SmartScreen 提示说明**：由于开源项目暂未购买商业代码签名证书，首次运行可能出现「Windows 已保护你的电脑」，点击 **「更多信息」->「仍要运行」** 即可。',
+            '3. **运行数据与升级保护**：安装程序支持自选非 C 盘目录，覆盖升级时完整保留已有配置、游戏组件、视觉模板与历史记录。'
+          )
+          $notes = ($notesLines -join "`n") + "`n"
+          [System.IO.File]::WriteAllText($notesPath, $notes, (New-Object System.Text.UTF8Encoding($false)))
+
+          $ghArgs = @(
+            'release', 'create', $tag,
+            $installer, $shaFile,
+            '--title', "米哈游日常助手 v$version",
+            '--notes-file', $notesPath,
+            '--generate-notes'
+          )
+          if ($env:IS_PRERELEASE -eq 'true') {
+            $ghArgs += '--prerelease'
+          }
+          & gh @ghArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "gh release create failed with exit code $LASTEXITCODE"
+          }

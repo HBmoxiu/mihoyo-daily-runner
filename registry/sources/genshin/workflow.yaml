@@ -1,0 +1,171 @@
+game_id: genshin
+display_name: 原神
+server: 官服 (CN Official)
+process_name: YuanShen.exe
+title_keywords:
+  - 原神
+reference_resolution:
+  width: 2560
+  height: 1440
+
+tasks:
+  - id: launch_and_login
+    name: 启动游戏与进入大世界（含空月祝福）
+    description: 若游戏未运行则自动启动，等待登录界面并点击进入大世界，同时尝试领取空月祝福
+    default_enabled: true
+    steps:
+      - action: ensure_game_running
+        timeout: 90
+      - action: wait
+        seconds: 4
+      - action: if_text_present
+        texts:
+          - 点击进入
+          - 开始游戏
+        roi: [0.30, 0.62, 0.70, 0.99]
+        timeout: 35
+        then:
+          - action: click_text
+            texts:
+              - 点击进入
+              - 开始游戏
+            roi: [0.30, 0.62, 0.70, 0.99]
+            timeout: 10
+          - action: wait
+            seconds: 10
+      - action: if_text_present
+        texts:
+          - 空月祝福
+          - 点击空白处关闭
+        timeout: 8
+        optional: true
+        then:
+          - action: click_pos
+            pos: [0.50, 0.50]
+          - action: wait
+            seconds: 1.5
+          - action: if_text_present
+            texts:
+              - 点击空白处关闭
+            roi: [0.25, 0.70, 0.75, 0.99]
+            timeout: 3
+            optional: true
+            then:
+              - action: click_text
+                texts:
+                  - 点击空白处关闭
+                roi: [0.25, 0.70, 0.75, 0.99]
+                timeout: 3
+                optional: true
+            else:
+              - action: click_pos
+                pos: [0.50, 0.85]
+          - action: wait
+            seconds: 1.5
+      - action: wait_text
+        texts:
+          - 冒险之证
+          - 派蒙
+          - 委托
+        roi: [0.0, 0.0, 1.0, 1.0]
+        timeout: 40
+        optional: true
+
+  - id: claim_encounter_points
+    name: 冒险之证 · 长效历练点领每日委托
+    description: 按 F1 打开冒险之证，切换到「委托」标签，优先使用长效历练点一键领取每日委托奖励
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f1
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 委托
+        roi: [0.06, 0.08, 0.35, 0.82]
+        timeout: 8
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: click_template
+        template: genshin/claim_encounter.png
+        roi: [0.62, 0.58, 0.98, 0.98]
+        timeout: 5
+        optional: true
+        fallback_text:
+          - 领取
+          - 历练点
+          - 一键领取
+      - action: wait
+        seconds: 1.0
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: claim_bp
+    name: 纪行 · 一键领取周期任务经验
+    description: 按 F4 打开纪行界面，切换到任务页并一键领取可领经验
+    default_enabled: true
+    steps:
+      - action: key_press
+        key: f4
+      - action: wait
+        seconds: 1.5
+      - action: click_text
+        texts:
+          - 任务
+          - 本周任务
+        roi: [0.20, 0.00, 0.80, 0.28]
+        timeout: 6
+        optional: true
+      - action: wait
+        seconds: 0.8
+      - action: click_text
+        texts:
+          - 一键领取
+          - 领取
+        roi: [0.65, 0.68, 0.99, 0.99]
+        timeout: 5
+        optional: true
+      - action: wait
+        seconds: 1.0
+      - action: if_text_present
+        texts:
+          - 点击空白处关闭
+          - 获得物品
+        timeout: 3
+        optional: true
+        then:
+          - action: if_text_present
+            texts:
+              - 点击空白处关闭
+            roi: [0.25, 0.70, 0.75, 0.99]
+            timeout: 2
+            optional: true
+            then:
+              - action: click_text
+                texts:
+                  - 点击空白处关闭
+                roi: [0.25, 0.70, 0.75, 0.99]
+                timeout: 3
+                optional: true
+            else:
+              - action: click_pos
+                pos: [0.50, 0.88]
+          - action: wait
+            seconds: 0.8
+      - action: key_press
+        key: esc
+      - action: wait
+        seconds: 1.0
+
+  - id: close_game
+    name: 关闭原神客户端
+    description: 清理完成后退出原神进程，释放内存给下一款游戏
+    default_enabled: true
+    steps:
+      - action: close_game
+        timeout: 15
+        force: true

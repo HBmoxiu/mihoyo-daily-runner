@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="MihoyoDailyRunner.UI.Views.TemplateStudioPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="24,16,24,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶部工具栏 -->
+        <Border
+            Grid.Row="0"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="14">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <ComboBox x:Name="GameCombo" Header="所属游戏" MinWidth="160" SelectionChanged="GameCombo_SelectionChanged" />
+                    <ComboBox x:Name="PresetCombo" Header="推荐模板预设" MinWidth="260" SelectionChanged="PresetCombo_SelectionChanged" />
+                    <TextBox x:Name="CustomNameBox" Header="模板相对路径（可自定义）" MinWidth="230" PlaceholderText="如 genshin/claim_bp.png" />
+                    <NumberBox x:Name="ThresholdBox" Header="匹配阈值" Value="0.80" Minimum="0.50" Maximum="0.99" SmallChange="0.02" SpinButtonPlacementMode="Compact" Width="120" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="截取游戏窗口" Click="CaptureWindowButton_Click" Style="{StaticResource AccentButtonStyle}" />
+                    <Button Content="加载本地截图..." Click="LoadFileButton_Click" />
+                    <Button Content="保存框选为模板" Click="SaveTemplateButton_Click" />
+                    <Button Content="测试区域 OCR" Click="TestOcrButton_Click" />
+                    <Button Content="测试模板匹配" Click="TestTemplateButton_Click" />
+                    <TextBlock x:Name="RoiReadoutText" Text="未框选区域（在下方图像上按住左键拖拽框选）" VerticalAlignment="Center" Margin="8,0,0,0" Opacity="0.85" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 交互式画布 -->
+        <Border
+            Grid.Row="1"
+            Background="#111318"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid
+                    x:Name="CanvasHost"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    PointerPressed="CanvasHost_PointerPressed"
+                    PointerMoved="CanvasHost_PointerMoved"
+                    PointerReleased="CanvasHost_PointerReleased">
+                    <Image x:Name="PreviewImage" Stretch="None" />
+                    <Canvas x:Name="OverlayCanvas">
+                        <Rectangle
+                            x:Name="SelectionRect"
+                            Stroke="#38BDF8"
+                            StrokeThickness="2"
+                            Fill="#2238BDF8"
+                            Visibility="Collapsed" />
+                    </Canvas>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 结果状态栏 -->
+        <InfoBar x:Name="StudioInfoBar" Grid.Row="2" IsOpen="False" IsClosable="True" />
+    </Grid>
+</Page>

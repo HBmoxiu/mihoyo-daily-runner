@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="MihoyoDailyRunner.UI.Views.ModulesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24,16,24,24">
+        <StackPanel Spacing="16">
+            <!-- 顶部操作栏 -->
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="游戏日常组件商店" FontWeight="SemiBold" FontSize="18" />
+                            <TextBlock x:Name="ModulesSummaryText" Text="正在加载组件源..." Opacity="0.75" FontSize="13" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button x:Name="RefreshButton" Content="刷新列表" Click="RefreshButton_Click" />
+                            <Button x:Name="ImportZipButton" Content="导入本地包 (.zip)" Click="ImportZipButton_Click" Style="{StaticResource AccentButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="组件源地址：" VerticalAlignment="Center" Opacity="0.85" />
+                        <TextBox
+                            x:Name="RegistryUrlBox"
+                            Grid.Column="1"
+                            PlaceholderText="官方默认源 (GitHub registry 分支)、local（离线模式）或自定义 https://.../index.json" />
+                        <Button Grid.Column="2" Content="应用源地址" Click="ApplyRegistryButton_Click" />
+                        <Button Grid.Column="3" Content="恢复默认源" Click="ResetRegistryButton_Click" />
+                    </Grid>
+
+                    <InfoBar x:Name="ModulesInfoBar" IsOpen="False" IsClosable="True" />
+                </StackPanel>
+            </Border>
+
+            <!-- 组件列表 -->
+            <StackPanel x:Name="ModulesPanel" Spacing="12" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
